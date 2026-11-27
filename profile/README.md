@@ -14,6 +14,6 @@ JustFixIt follows an **open-core** model (copyright/IP holder: **JustFixIt.AI LL
 
 ### Security & Contributing
 
-- **Vulnerability reporting:** See [SECURITY.md](../SECURITY.md) — please use GitHub Private Vulnerability Reporting or email `security@justfixit.ai`.
-- **Contributions:** Every commit requires a [Developer Certificate of Origin (DCO 1.1)](https://developercertificate.org/) `Signed-off-by:` trailer (`git commit -s`). See [CONTRIBUTING.md](../CONTRIBUTING.md).
+- **Vulnerability reporting:** See [SECURITY.md](https://github.com/JustFixIt-AI/.github/blob/main/SECURITY.md) — please use GitHub Private Vulnerability Reporting or email `security@justfixit.ai`.
+- **Contributions:** Every commit requires a [Developer Certificate of Origin (DCO 1.1)](https://developercertificate.org/) `Signed-off-by:` trailer (`git commit -s`). See [CONTRIBUTING.md](https://github.com/JustFixIt-AI/.github/blob/main/CONTRIBUTING.md).
 - **Website:** [justfixit.ai](https://justfixit.ai) · **Contact:** `hello@justfixit.ai`
