@@ -13,6 +13,9 @@ JustFixIt follows an **open-core** model (copyright/IP holder: **JustFixIt.AI LL
 - **[`justfixit-agent`](https://github.com/JustFixIt-AI/justfixit-agent)** — Reference Rust local agent, native JFX runtime (`justfixit-jfx`), pure-Rust Windows/macOS remediation actions, RAG/SQLite search, snapshot/rollback engine, and Tauri 2 desktop app
 - **[`justfixit-jfx`](https://github.com/JustFixIt-AI/justfixit-jfx)** — JFX declarative fix language schema (50 typed operations), parser, validator, `--dry-run` CLI, signing helpers, shared types, and optional AI provider router
 - **[`justfixit-mcp`](https://github.com/JustFixIt-AI/justfixit-mcp)** — Model Context Protocol (MCP) server exposing JustFixIt diagnostics and consent-gated repair tooling to AI assistants
+- **[`justfixit-cloud-ce`](https://github.com/JustFixIt-AI/justfixit-cloud-ce)** — Self-hostable Apache-2.0 Community Edition `/api/v1/*` management server (Docker Compose & BYO-GCP Cloud Run Free Tier), BYO Ed25519 catalog tools, and JavaScript/TypeScript & Python SDKs
+
+![JustFixIt.AI Open-Core Ecosystem Architecture](images/justfixit-ecosystem-architecture.jpg)
 
 ---
 
@@ -63,7 +66,7 @@ No CLA is required — every commit simply carries a [Developer Certificate of O
 
 | Contribution | License | Notes |
 | --- | --- | --- |
-| Source code, Rust agent, desktop UI, JFX engine/CLI, MCP server, docs, test fixtures | **Apache License 2.0** | Standard permissive OSS license (`LICENSE` + `NOTICE` in each repo) |
+| Source code, Rust agent, desktop UI, JFX engine/CLI, MCP server, Cloud CE, SDKs, docs, test fixtures | **Apache License 2.0** | Standard permissive OSS license (`LICENSE` + `NOTICE` in each repo) |
 | Community JFX fix packages for the curated fix catalog | **CC BY-SA 4.0** | Attribution-ShareAlike 4.0 — keeps community fixes open for everyone |
 | JustFixIt name, logo, and mascot artwork | **Reserved** (`TRADEMARKS.md`) | Not licensed under Apache-2.0; forks must replace brand assets |
 | Hosted platform & cloud services (`api.justfixit.ai`, portals, billing) | **Proprietary** | Closed source; user diagnostics and private data stay private |
