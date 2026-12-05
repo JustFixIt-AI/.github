@@ -1,0 +1,51 @@
+name: JFX Fix Package Proposal
+description: Propose a new declarative, zero-shell JFX 1.0 fix package for Windows, macOS, or Linux.
+title: "[JFX]: "
+labels: ["jfx-package", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a repeatable OS or application fix as a **JFX 1.0** package.
+        Never paste secrets, personal data, hostnames, or unredacted user logs.
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Target Operating Systems
+      options:
+        - label: Windows 10 / 11
+        - label: macOS (Apple Silicon / Intel)
+        - label: Linux
+  - type: textarea
+    id: problem
+    attributes:
+      label: Reproducible Problem & Symptoms
+      description: What breaks, what error messages or diagnostic signals identify it, and what working state proves it is fixed?
+      placeholder: "Example: Windows Print Spooler stuck in 'Stopping' state with queued jobs blocking all printers."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Proposed JFX Operations & Rollback Plan
+      description: List the typed JFX operations (from the 52-operation vocabulary — no raw shell scripts) and how rollback restores the prior state.
+      placeholder: |
+        - Detection: CHECK_SERVICE status 'Spooler'
+        - Steps: STOP_SERVICE 'Spooler', CLEAR_PRINT_QUEUE, START_SERVICE 'Spooler'
+        - Rollback: START_SERVICE 'Spooler'
+        - Verification: CHECK_SERVICE status 'Spooler' == 'running'
+    validations:
+      required: true
+  - type: textarea
+    id: dry_run
+    attributes:
+      label: Dry-Run Preview Output (Optional)
+      description: If you already drafted a .jfx.json package, paste the output of `pnpm --filter @justfixit/jfx-lang cli --dry-run <file>` here.
+      render: text
+  - type: checkboxes
+    id: license_ack
+    attributes:
+      label: Contribution Terms
+      options:
+        - label: I understand community JFX packages are submitted unsigned (content_hash only) under CC BY-SA 4.0 with DCO sign-off (`git commit -s`), and maintainers review and co-sign accepted fixes.
+          required: true
