@@ -1,68 +1,104 @@
-## justfixit.AI
+## JustFixIt.AI
 
-**Autonomous, cryptographically signed computer repair for everyone.**
+**Autonomous, cryptographically signed computer repair — zero arbitrary shell, explicit consent, automatic rollback.**
 
-Your computer breaks. You click **Just Fix It**. The local Rust agent scans your machine, matches a **cryptographically signed JFX fix package** first (only falling back to AI if no certified JFX package matches), previews the exact steps for your consent, creates a pre-fix backup/snapshot, executes **pure-Rust native actions** (never arbitrary AI-generated shell commands), verifies the outcome, and rolls back automatically if anything goes wrong.
+Your computer breaks. The local Rust agent scans your machine, matches a **cryptographically signed JFX 1.0 fix package** first (only falling back to AI if no certified package matches), previews the exact steps for your explicit consent, captures a pre-fix OS snapshot, executes **pure-Rust native actions** (never AI-generated shell commands), re-scans to verify the fix, and rolls back automatically if anything fails.
+
+> **Current Status — Open-Source Developer & Security Preview (`v0.3.0-preview`):** All four public Apache-2.0 repositories are live and tested in public CI. Signed/notarized end-user installers (`.exe`/`.msi`, `.dmg`/`.pkg`), hosted local GGUF weights, and live Windows 11 Chaos VM hardware QA are still pending before General Availability. Older `v0.1.0` preview tags have been retired due to unsafe defaults — use **`v0.3.0-preview`** or `main`.
+
+---
+
+### See It In 30 Seconds
+
+**1. Preview a safe JFX 1.0 repair plan (dry-run default — zero changes to your machine)**
+
+```bash
+git clone https://github.com/JustFixIt-AI/justfixit-jfx.git
+cd justfixit-jfx && corepack enable && pnpm install --frozen-lockfile && pnpm build
+pnpm --filter @justfixit/jfx-lang exec node --import tsx/esm \
+  ../../docs/public/examples/check-jfx-example.mjs --dry-run
+```
+
+**2. Run the Rust JFX engine & local agent unit tests**
+
+```bash
+git clone https://github.com/JustFixIt-AI/justfixit-agent.git
+cd justfixit-agent/packages/local-agent && cargo test -p justfixit-jfx --locked
+```
+
+**3. Connect JustFixIt to Claude Desktop, Claude Code, Cursor, or OpenClaw (MCP)**
+
+After building `justfixit-mcp` (see [`justfixit-mcp/README.md`](https://github.com/JustFixIt-AI/justfixit-mcp#quick-start)), add it to your MCP client config (example for stdio):
+
+```json
+{
+  "mcpServers": {
+    "justfixit": {
+      "command": "node",
+      "args": ["/path/to/justfixit-mcp/packages/mcp-server/dist/index.js"],
+      "env": {
+        "JUSTFIXIT_API_URL": "http://127.0.0.1:8080",
+        "JUSTFIXIT_API_KEY": "jfx_your_local_cloud_ce_key"
+      }
+    }
+  }
+}
+```
+
+MCP execution is fail-closed: it requires interactive consent elicitation and never accepts caller-asserted bypasses.
 
 ---
 
 ### Open-Source Repositories (Apache-2.0)
 
-JustFixIt follows an **open-core** model (copyright/IP holder: **JustFixIt.AI LLC**; brand names, logos, and mascot artwork are reserved under `TRADEMARKS.md`):
+JustFixIt follows an **open-core** model (copyright/IP holder: **JustFixIt LLC**; brand names, logos, and mascot artwork are reserved under `TRADEMARKS.md`; Terms, Privacy & Legal FAQ at **[legal.justfixit.ai](https://legal.justfixit.ai)**):
 
-- **[`justfixit-agent`](https://github.com/JustFixIt-AI/justfixit-agent)** — Reference Rust local agent, native JFX runtime (`justfixit-jfx`), pure-Rust Windows/macOS remediation actions, RAG/SQLite search, snapshot/rollback engine, and Tauri 2 desktop app
-- **[`justfixit-jfx`](https://github.com/JustFixIt-AI/justfixit-jfx)** — JFX declarative fix language schema (50 typed operations), parser, validator, `--dry-run` CLI, signing helpers, shared types, and optional AI provider router
-- **[`justfixit-mcp`](https://github.com/JustFixIt-AI/justfixit-mcp)** — Model Context Protocol (MCP) server exposing JustFixIt diagnostics and consent-gated repair tooling to AI assistants
-- **[`justfixit-cloud-ce`](https://github.com/JustFixIt-AI/justfixit-cloud-ce)** — Self-hostable Apache-2.0 Community Edition `/api/v1/*` management server (Docker Compose & BYO-GCP Cloud Run Free Tier), BYO Ed25519 catalog tools, and JavaScript/TypeScript & Python SDKs
+- **[`justfixit-agent`](https://github.com/JustFixIt-AI/justfixit-agent)** (`v0.3.0-preview`) — Cross-platform Rust local agent (Windows, macOS, Linux), native JFX runtime (`justfixit-jfx`), pure-Rust native actions, browser scareware/hijack & PUP/persistence scanners, Minecraft crash fixer + undo CLI, OS snapshot/rollback engine (APFS / VSS / LVM / Btrfs), and Tauri 2 desktop app
+- **[`justfixit-jfx`](https://github.com/JustFixIt-AI/justfixit-jfx)** (`v0.3.0-preview`) — JFX 1.0 declarative fix language schema (**52 typed operations**), parser, validator, RFC 8785 JCS canonicalization, `--dry-run` CLI, Ed25519 v1 + Hybrid PQC v2 (`ML-DSA-87 + ECDSA P-384` / `SHA-384`) signing helpers, shared types, and AI provider router
+- **[`justfixit-mcp`](https://github.com/JustFixIt-AI/justfixit-mcp)** (`v0.3.0-preview`) — Model Context Protocol (MCP) server exposing JustFixIt diagnostics and fail-closed, consent-gated repair tooling to AI assistants and desktop agent frameworks
+- **[`justfixit-cloud-ce`](https://github.com/JustFixIt-AI/justfixit-cloud-ce)** (`v0.3.0-preview`) — Self-hostable Apache-2.0 Community Edition `/api/v1/*` management server (Docker Compose & BYO-GCP Cloud Run Free Tier), signed catalog tools, and JavaScript/TypeScript & Python SDKs
 
 ![JustFixIt.AI Open-Core Ecosystem Architecture](images/justfixit-ecosystem-architecture.jpg)
 
 ---
 
-### Release Status, Download & Network Behavior
+### Highlights in `v0.3.0-preview`
+
+- **Zero-shell safety & cryptographic trust:** 52 typed JFX 1.0 operations with TS/Rust validator parity, RFC 8785 JCS duplicate-key rejection, **Ed25519 v1 + Hybrid PQC v2 (`ML-DSA-87 + ECDSA P-384` / `SHA-384`)** verification, and signed revocation lists.
+- **Fail-closed consent & OS isolation:** Single-use elevated consent proofs with nonce replay protection, OS-native auth prompts, background auto-fix default **OFF**, fail-closed MCP elicitation, and strict `local_only` zero-egress enforcement.
+- **Real pre-fix snapshots & post-fix verification:** State capture and rollback across APFS (macOS), VSS/System Restore (Windows), and LVM/Btrfs (Linux), paired with originating-check re-scans and automatic rollback on confirmed failure.
+- **Everyday diagnostic & cleanup scanners:** Multi-profile browser Web Push scareware and policy/PAC/`.lnk` hijack detectors, 3-tier PUP/bloatware scanner, persistence & CodeSign audit with AV/EDR escalation boundary, Bluetooth/audio/display detectors, and Minecraft modpack repair + undo CLI.
+- **Self-hosted Community Edition:** Validated package signing/verification in `justfixit-cloud-ce`, rate-limited `/api/v1/auth/verify` for native agent MCP interop, and bundled starter-catalog support.
+
+---
+
+### Release Status & Network Behavior
 
 **Release status (matches [`RELEASE_STATUS.md`](https://github.com/JustFixIt-AI/justfixit-agent/blob/main/docs/public/RELEASE_STATUS.md)):**
 
-- **Wave 1 Public Preview (live today):** Source repositories (`justfixit-agent`, `justfixit-jfx`, `justfixit-mcp`, `justfixit-cloud-ce`) are published as curated Apache-2.0 snapshots, with `v0.1.0` Public Preview releases published on `justfixit-jfx`, `justfixit-mcp`, and `justfixit-cloud-ce`.
-- **Wave 2 General Availability (pending before end-user installer launch):** Signed and notarized desktop installers — Windows `.exe`/`.msi` (Authenticode) and macOS `.dmg`/`.pkg` (Apple Developer ID + notarization) — plus hosted verified local `Phi-4` / `Phi-4-mini` GGUF model weights and live Windows 11 Chaos/Apply-Undo hardware QA remain Wave 2 GA gates.
+- **Public Preview (`v0.3.0-preview`, live today):** All four source repositories (`justfixit-agent`, `justfixit-jfx`, `justfixit-mcp`, `justfixit-cloud-ce`) ship curated Apache-2.0 snapshots with public GitHub Actions CI, secret scanning, and CycloneDX SBOM / third-party notices. Older `v0.1.0` tags were removed because they carried unsafe defaults.
+- **General Availability (pending before end-user installer launch):** Signed and notarized desktop installers — Windows `.exe`/`.msi` (Authenticode) and macOS `.dmg`/`.pkg` (Apple Developer ID + notarization) — plus hosted verified local `Phi-4` / `Phi-4-mini` GGUF model weights and live Windows 11 Chaos/Apply-Undo hardware QA.
 - **Platform priority:** **Windows 10/11 first → macOS (Apple Silicon & Intel) second → Linux.**
-
-- **From source today (safe offline preview & tests):**
-  - Try the JFX authoring toolkit (dry-run is the default — zero changes to your machine unless `--execute`, signature verification, and interactive human confirmation are all satisfied):
-    ```bash
-    git clone https://github.com/JustFixIt-AI/justfixit-jfx.git
-    cd justfixit-jfx && corepack enable && pnpm install --frozen-lockfile && pnpm build
-    pnpm --filter @justfixit/jfx-lang exec node --import tsx/esm \
-      ../../docs/public/examples/check-jfx-example.mjs --dry-run
-    ```
-  - Build & test the Rust JFX engine and local agent:
-    ```bash
-    git clone https://github.com/JustFixIt-AI/justfixit-agent.git
-    cd justfixit-agent/packages/local-agent && cargo test -p justfixit-jfx --locked
-    ```
-
-- **Default network calls vs. offline / local-only mode (matches [`justfixit-agent/README.md`](https://github.com/JustFixIt-AI/justfixit-agent#how-it-talks-to-the-rest-of-justfixit)):**
-  - **Standard official desktop builds contact maintainer hosts by default** for: shell self-updates (`updates.justfixit.ai/latest.json`), first-run agent/catalog bootstrap (`justfixit.ai/downloads/manifest.json`), optional remote desktop config (`api.justfixit.ai/config/desktop.json`, falling back to bundled defaults), and periodic verified catalog sync. Cloud diagnosis, outcome telemetry, sign-in, and hosted billing are optional (telemetry and background auto-fix default to **OFF**; community builds built with `VITE_JUSTFIXIT_COMMUNITY_BUILD=true` hide hosted billing UI).
-  - **Zero-egress / offline-capable operation:** Set `JUSTFIXIT_LOCAL_ONLY=1` (or enable **Local-only mode** in Desktop Settings) to block all outbound requests to maintainer hosts (updater, bootstrap manifest, remote config, catalog sync, telemetry/Sentry, auth refresh, billing, and remote model downloads). Locally cached cryptographically verified JFX packages (`Ed25519` v1 and Hybrid PQC v2 `ML-DSA-87 + ECDSA P-384`), the `jfx` CLI, self-hosted `justfixit-cloud-ce`, and optional local Ollama / GGUF inference run offline or with BYOK providers.
+- **Default network calls vs. zero-egress mode:** Standard official desktop builds check maintainer hosts for updates, bootstrap manifest, optional remote config, and verified catalog sync (telemetry and background auto-fix default to **OFF**; community builds hide hosted billing UI). Set **`JUSTFIXIT_LOCAL_ONLY=1`** (or enable **Local-only mode** in Desktop Settings) to block all outbound requests to maintainer hosts and run purely offline or against self-hosted `justfixit-cloud-ce`.
 
 ---
 
 ### How You Can Help
 
-1. **Submit JFX fix packages** for repeatable Windows and macOS issues to [`justfixit-jfx`](https://github.com/JustFixIt-AI/justfixit-jfx).
-2. **Test on real Windows 10/11 and macOS machines** (use a VM for live repairs) and open reproducible **GitHub Issues**.
-3. **Expand pure-Rust native actions & OS scanners** in [`justfixit-agent`](https://github.com/JustFixIt-AI/justfixit-agent).
-4. **Harden JFX tooling & MCP integrations** in [`justfixit-jfx`](https://github.com/JustFixIt-AI/justfixit-jfx) and [`justfixit-mcp`](https://github.com/JustFixIt-AI/justfixit-mcp).
-5. **Audit security boundaries** (Ed25519 trust anchor, denied paths, symlink/reparse guards, elevation) and report issues privately via [SECURITY.md](https://github.com/JustFixIt-AI/.github/blob/main/SECURITY.md).
+1. **Submit JFX fix packages** for repeatable Windows, macOS, and Linux issues to [`justfixit-jfx`](https://github.com/JustFixIt-AI/justfixit-jfx).
+2. **Test in a disposable VM** on Windows 10/11, macOS, or Linux and open reproducible **GitHub Issues**.
+3. **Expand pure-Rust native actions & scanners** in [`justfixit-agent`](https://github.com/JustFixIt-AI/justfixit-agent).
+4. **Build MCP integrations & skills** (Claude Cowork, OpenClaw, Cursor, Windows MCP connectors) with [`justfixit-mcp`](https://github.com/JustFixIt-AI/justfixit-mcp).
+5. **Audit security boundaries** (trust anchors, JCS canonicalization, denied paths, symlink/reparse guards, elevation/consent proofs) and report issues privately via [SECURITY.md](https://github.com/JustFixIt-AI/.github/blob/main/SECURITY.md).
 
 ---
 
 ### How to Submit a JFX Fix Package
 
 1. Fork & clone [`JustFixIt-AI/justfixit-jfx`](https://github.com/JustFixIt-AI/justfixit-jfx) and run `pnpm install && pnpm build`.
-2. Copy `docs/public/examples/preview.jfx.json` and define `diagnostics`, `prerequisites`, `execution.steps` (from the 50 typed JFX operations only — no raw shell scripts), `rollback.steps`, and `verification.success_criteria`.
+2. Copy `docs/public/examples/preview.jfx.json` and define `diagnostics`, `prerequisites`, `execution.steps` (from the **52 typed JFX operations** only — no raw shell scripts), `rollback.steps`, and `verification.success_criteria`.
 3. Preview safely with `--dry-run`: `pnpm --filter @justfixit/jfx-lang cli --dry-run "$PWD/my-fix.jfx.json"`.
-4. Open a pull request **unsigned** (include `signatures.content_hash` only) with a DCO sign-off (`git commit -s`). Maintainers review, test on target OSes, and co-sign accepted fixes with the official Ed25519 key.
+4. Open a pull request **unsigned** (include `signatures.content_hash` only) with a DCO sign-off (`git commit -s`). Maintainers review, test on target OSes, and co-sign accepted fixes with official keys.
 
 ---
 
@@ -73,14 +109,15 @@ No CLA is required — every commit simply carries a [Developer Certificate of O
 | Contribution | License | Notes |
 | --- | --- | --- |
 | Source code, Rust agent, desktop UI, JFX engine/CLI, MCP server, Cloud CE, SDKs, docs, test fixtures | **Apache License 2.0** | Standard permissive OSS license (`LICENSE` + `NOTICE` in each repo) |
-| Community JFX fix packages for the curated fix catalog | **CC BY-SA 4.0** | Attribution-ShareAlike 4.0 (`LICENSE-CC-BY-SA-4.0` + `docs/public/CATALOG_LICENSE_POLICY.md` in each repo) — keeps community fixes open for everyone |
+| Community JFX fix packages for the curated fix catalog | **CC BY-SA 4.0** | Attribution-ShareAlike 4.0 (`LICENSE-CC-BY-SA-4.0` + `docs/public/CATALOG_LICENSE_POLICY.md`) — keeps community fixes open for everyone |
 | JustFixIt name, logo, and mascot artwork | **Reserved** (`TRADEMARKS.md`) | Not licensed under Apache-2.0; forks must replace brand assets |
 | Hosted platform & cloud services (`api.justfixit.ai`, portals, billing) | **Proprietary** | Closed source; user diagnostics and private data stay private |
 
 ---
 
-### Security & Contact
+### Security, Legal & Contact
 
-- **Vulnerability reporting:** See [SECURITY.md](https://github.com/JustFixIt-AI/.github/blob/main/SECURITY.md) — use GitHub Private Vulnerability Reporting or email `security@justfixit.ai`.
+- **Vulnerability reporting:** [SECURITY.md](https://github.com/JustFixIt-AI/.github/blob/main/SECURITY.md) — use GitHub Private Vulnerability Reporting or email `security@justfixit.ai`.
 - **Contributing guide:** [CONTRIBUTING.md](https://github.com/JustFixIt-AI/.github/blob/main/CONTRIBUTING.md)
+- **Legal portal (zero-JS, zero-cookie):** [legal.justfixit.ai](https://legal.justfixit.ai)
 - **Website:** [justfixit.ai](https://justfixit.ai) · **Contact:** `hello@justfixit.ai`
