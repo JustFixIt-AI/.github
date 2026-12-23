@@ -25,6 +25,7 @@
   <a href="#how-it-works"><strong>How It Works</strong></a> &bull;
   <a href="https://github.com/JustFixIt-AI/justfixit-jfx/issues?q=is%3Aopen+label%3Afix-request"><strong>Good First Fixes</strong></a> &bull;
   <a href="#open-source-repositories"><strong>Repositories</strong></a> &bull;
+  <a href="https://github.com/orgs/JustFixIt-AI/discussions"><strong>Discussions</strong></a> &bull;
   <a href="#volunteer--operator-guides-oss-ecosystem"><strong>Guides</strong></a> &bull;
   <a href="#licenses-governance--support"><strong>Licenses</strong></a> &bull;
   <a href="https://justfixit.ai/support"><strong>Support (Ad-Free)</strong></a>
@@ -306,6 +307,7 @@ Copyright/IP holder: **JustFixIt LLC**. Every commit uses the [Developer Certifi
 | Code signing, governance & maintainers | Policy docs | [`CODE_SIGNING_POLICY.md`](https://github.com/JustFixIt-AI/justfixit-agent/blob/main/CODE_SIGNING_POLICY.md) · [`GOVERNANCE.md`](https://github.com/JustFixIt-AI/justfixit-agent/blob/main/GOVERNANCE.md) · [`MAINTAINERS.md`](https://github.com/JustFixIt-AI/justfixit-agent/blob/main/MAINTAINERS.md) |
 
 <p align="center">
+  <a href="https://github.com/orgs/JustFixIt-AI/discussions"><strong>Discussions</strong></a> &bull;
   <a href="https://github.com/JustFixIt-AI/.github/blob/main/SECURITY.md"><strong>Security Reporting</strong></a> &bull;
   <a href="https://github.com/JustFixIt-AI/.github/blob/main/CONTRIBUTING.md"><strong>Contributing</strong></a> &bull;
   <a href="https://justfixit.ai/support"><strong>Support (Ad-Free)</strong></a> &bull;
