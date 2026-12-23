@@ -20,6 +20,8 @@
   <a href="#download--install-v032-beta"><strong>Downloads</strong></a> &bull;
   <a href="https://justfixit.ai/convert"><strong>Convert a Script</strong></a> &bull;
   <a href="#see-it-in-30-seconds"><strong>Quick Start</strong></a> &bull;
+  <a href="#what-does-the-ai-actually-do"><strong>What the AI Does</strong></a> &bull;
+  <a href="#get-involved"><strong>Get Involved</strong></a> &bull;
   <a href="#how-it-works"><strong>How It Works</strong></a> &bull;
   <a href="https://github.com/JustFixIt-AI/justfixit-jfx/issues?q=is%3Aopen+label%3Afix-request"><strong>Good First Fixes</strong></a> &bull;
   <a href="#open-source-repositories"><strong>Repositories</strong></a> &bull;
@@ -50,6 +52,96 @@ Now there is AI, and some people are scared of it, with good reason. Handing a m
 - **Everything is open source** (Apache-2.0 code, CC BY-SA 4.0 fixes) and built in public. Verify the signatures yourself.
 
 > **Beta, honestly:** this is an early public beta. Today it is a button, not a voice. Rollback is best-effort and still being proven on every OS, and the current Windows beta's background agent does not connect yet (a fix is in progress). macOS is the most tested. See each repo's status section for details.
+
+### What can it fix today?
+
+Think of the calls you actually get. The live catalog has **133 general fixes** (91 for Windows, 43 for macOS, 4 for Linux) plus **187 Minecraft packs**:
+
+| When they say… | What's in the catalog |
+| --- | --- |
+| "The internet is broken" | Wi-Fi that connects but has no internet, DNS flush and repair, VPN and captive-portal trouble, hosts-file repair, AirDrop and Bluetooth on Mac |
+| "The printer says offline" | Print spooler repair and queue clear |
+| "It's so slow" / "it takes forever to boot" | Slow-boot and fast-startup fixes, disk and temp cleanup, Windows Search high-CPU, macOS memory pressure and Spotlight indexing |
+| "No sound" / "Bluetooth won't connect" | Windows and macOS audio repair, Bluetooth repair |
+| "Windows Update is stuck" / "the Store won't open" | Windows Update reset, Microsoft Store reset, Edge updater, Office repair |
+| "Popups everywhere" / "my browser is hijacked" | Chrome, Edge, Firefox and Safari popup and policy cleanup, proxy hijack reset, privacy-trace cleanup |
+| "I think I have a virus" | Defender deep scan, firewall and SmartScreen restore, macOS malware hardening, Malwarebytes and ESET service repair |
+| "Where did my photos go?" | OneDrive photo sync, Windows Photos repair, macOS Photos reindex, show hidden files |
+| "My game won't run" | Steam launch-option and video-config fixes, Roblox, Skyrim load-order fixes, and Minecraft |
+
+Not on the list? That is exactly what the next section is for.
+
+### What does the AI actually do?
+
+This is the part everyone asks about, so here is the honest version.
+
+1. **Signed fixes come first.** JustFixIt scans your machine and looks for a matching fix in the signed catalog. Matching, checking and running a catalog fix **does not involve an AI writing anything.**
+2. **AI is the fallback, not the default.** If nothing in the catalog matches, JustFixIt can offer an **AI-proposed fix**. The model is asked for a plan in the same restricted fix language (JFX), not for shell commands, and its output is checked against the language grammar.
+3. **AI fixes are clearly unsigned, and they get no shortcuts.** They go through the same consent prompt, the same operation allowlist and the same snapshot-and-rollback steps as everything else. You see every step first.
+4. **You choose the model.** A local model (Ollama or GGUF) or your own provider key. There is no shared hosted AI service yet, and no AI account is needed to use the catalog.
+5. **Your AI assistant can use it too.** Through the [MCP server](https://github.com/JustFixIt-AI/justfixit-mcp), Claude, Cursor and other assistants can ask JustFixIt to diagnose and fix things, and every change still asks you first.
+
+### The first 5 minutes
+
+1. **Download** the installer for your computer (below). You do not need an account: click **Skip for now**.
+2. **Scan.** It looks at your machine locally. Nothing is changed by a scan.
+3. **Read the plan.** Pick a problem and it shows the exact steps it would take, in plain language, and why it is safe.
+4. **Say yes.** Nothing changes without your consent. It backs up first where your OS supports it.
+5. **It checks the result.** If the fix did not work, it tries to roll back.
+
+### Questions a computer fixer asks
+
+<details><summary><strong>Does it send my data anywhere?</strong></summary>
+
+Telemetry and background auto-fix are **off by default**. Set `JUSTFIXIT_LOCAL_ONLY=1`, or turn on Local-only mode in Settings, and it blocks outbound requests to our servers. The catalog lookup works offline once the catalog is cached.
+</details>
+
+<details><summary><strong>What if it makes things worse?</strong></summary>
+
+It backs up first where your OS supports it (APFS, VSS, LVM, Btrfs) and tries to roll back if the check fails. Rollback is best-effort and still being proven on every OS, so keep your own backups for anything precious.
+</details>
+
+<details><summary><strong>Can I see exactly what it will do?</strong></summary>
+
+Yes. Every fix is a short, readable list of typed steps. You see it before anything runs. You can also read any package yourself in the [catalog repos](#open-source-repositories).
+</details>
+
+<details><summary><strong>Can I fix my parents' computer from here?</strong></summary>
+
+Not yet. JustFixIt runs on the computer it is fixing, so today you would install it there (a good reason to do it once, on a calm afternoon, before the 9 p.m. call). There is no remote-fix feature yet.
+</details>
+
+<details><summary><strong>Who writes and signs the fixes?</strong></summary>
+
+Anyone can write one. Maintainers review what gets accepted and sign it. Right now every catalog fix is signed by justfixit.ai. Vendors are welcome to publish their own, and we would love that.
+</details>
+
+<details><summary><strong>What does it cost?</strong></summary>
+
+The app, the catalog and the code are free and open source, with no ads. Running an AI model costs whatever your own hardware or provider key costs. There is a [support page](https://justfixit.ai/support) if you want to help keep it going.
+</details>
+
+<details><summary><strong>Which computers does it work on?</strong></summary>
+
+Windows 10/11, macOS (Apple Silicon) and Linux builds are published. This is a beta: macOS is the most tested, and the current Windows beta's background agent does not connect yet.
+</details>
+
+---
+
+### Get Involved
+
+Whether you fix one computer a year or a hundred, there is a way in:
+
+| You are… | Start here |
+| --- | --- |
+| **The family computer fixer** | Paste a script you already use into **[justfixit.ai/convert](https://justfixit.ai/convert)**. It runs in your browser and turns it into a draft fix you can submit. |
+| **Someone with a fix in your head** | Write it up. See [How to Write & Submit a JFX Fix](#how-to-write--submit-a-jfx-fix) below. No raw shell, no CLA, just a DCO sign-off. |
+| **Someone with a problem you want fixed** | Open or upvote a [fix request](https://github.com/JustFixIt-AI/justfixit-jfx/issues?q=is%3Aopen+label%3Afix-request), or tell us in [Discussions](https://github.com/orgs/JustFixIt-AI/discussions). |
+| **A tester with real hardware** | Try fixes on a spare Windows, Mac or Linux machine or a VM and file a reproducible issue. This is the single most useful thing right now. |
+| **A security person** | Review the signing and consent boundaries and report privately via [SECURITY.md](https://github.com/JustFixIt-AI/.github/blob/main/SECURITY.md). |
+| **A vendor or IT team** | Publish and sign fixes for your own product, or run your own private catalog with [Cloud CE](https://github.com/JustFixIt-AI/justfixit-cloud-ce). |
+| **A developer** | Rust agent, TypeScript tooling, the desktop app: see [Contributing](https://github.com/JustFixIt-AI/.github/blob/main/CONTRIBUTING.md). |
+| **Just a fan** | Star the repos, tell the next computer fixer you know, and [support the project](https://justfixit.ai/support). |
 
 ### Why JustFixIt?
 
