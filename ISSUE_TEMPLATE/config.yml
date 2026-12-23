@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Community Discussions (Q&A, Ideas, Show & Tell)
+    url: https://github.com/orgs/JustFixIt-AI/discussions
+    about: Ask questions, brainstorm ideas, introduce yourself, or share your setup on our organization-wide message board.
   - name: Report a Security Vulnerability (Private)
     url: https://github.com/JustFixIt-AI/.github/blob/main/SECURITY.md
     about: Please do not open public issues for security vulnerabilities. Use Private Vulnerability Reporting or email security@justfixit.ai.
