@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/JustFixIt-AI/justfixit-agent/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/JustFixIt-AI/justfixit-agent/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
-  <a href="https://github.com/JustFixIt-AI/justfixit-agent/releases/tag/v0.3.1-beta"><img src="https://img.shields.io/badge/beta-v0.3.1--beta-0ea5e9?style=flat-square" alt="Beta installers v0.3.1-beta" /></a>
+  <a href="https://github.com/JustFixIt-AI/justfixit-agent/releases/tag/v0.3.2-beta"><img src="https://img.shields.io/badge/beta-v0.3.2--beta-0ea5e9?style=flat-square" alt="Beta installers v0.3.2-beta" /></a>
   <a href="https://github.com/JustFixIt-AI/justfixit-agent/releases/tag/v0.3.0-preview"><img src="https://img.shields.io/badge/source-v0.3.0--preview-6366f1?style=flat-square" alt="Source preview v0.3.0-preview" /></a>
   <a href="https://github.com/JustFixIt-AI/.github/blob/main/LICENSE"><img src="https://img.shields.io/badge/code-Apache%202.0-22c55e?style=flat-square" alt="Apache 2.0 License" /></a>
   <a href="https://github.com/JustFixIt-AI/.github/blob/main/LICENSE-CC-BY-SA-4.0"><img src="https://img.shields.io/badge/catalog-CC%20BY--SA%204.0-f59e0b?style=flat-square" alt="CC BY-SA 4.0 Catalog" /></a>
@@ -17,12 +17,12 @@
 </p>
 
 <p>
-  <a href="#download--install-v031-beta"><strong>Downloads</strong></a> &bull;
+  <a href="#download--install-v032-beta"><strong>Downloads</strong></a> &bull;
+  <a href="https://justfixit.ai/convert"><strong>Convert a Script</strong></a> &bull;
   <a href="#see-it-in-30-seconds"><strong>Quick Start</strong></a> &bull;
   <a href="#how-it-works"><strong>How It Works</strong></a> &bull;
-  <a href="#how-to-write--submit-a-jfx-fix"><strong>Submit a Fix</strong></a> &bull;
+  <a href="https://github.com/JustFixIt-AI/justfixit-jfx/issues?q=is%3Aopen+label%3Afix-request"><strong>Good First Fixes</strong></a> &bull;
   <a href="#open-source-repositories"><strong>Repositories</strong></a> &bull;
-  <a href="#licenses-governance--support"><strong>Licenses</strong></a> &bull;
   <a href="https://justfixit.ai/support"><strong>Support (Ad-Free)</strong></a>
 </p>
 
@@ -43,17 +43,21 @@ Your computer breaks. Instead of asking an AI to invent risky PowerShell or Bash
 
 ---
 
-### Download & Install (`v0.3.1-beta`)
+### Download & Install (`v0.3.2-beta`)
 
 Built exclusively on ephemeral **GitHub-hosted runners** (`windows-latest`, `macos-latest`, `ubuntu-latest`) with SHA-256 checksums and Sigstore SLSA build provenance.
 
-> **Windows Code Signing:** Free code signing on Windows provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (onboarding in progress — `v0.3.1-beta` preview binaries are unsigned; test inside a disposable VM with a backup).
+> **Windows Code Signing:** Free code signing on Windows provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (onboarding in progress — `v0.3.2-beta` preview binaries are unsigned; test inside a disposable VM with a backup).
 
 | Platform | Desktop Installer | Standalone Agent CLI |
 | --- | --- | --- |
-| **Windows 10/11 (x64)** | [`JustFixIt_0.3.1-beta_x64-setup.exe`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.1-beta/JustFixIt_0.3.1-beta_x64-setup.exe) | [`justfixit-agent-windows-x86_64.exe`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.1-beta/justfixit-agent-windows-x86_64.exe) |
-| **macOS (Apple Silicon)** | [`JustFixIt_0.3.1-beta_aarch64.dmg`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.1-beta/JustFixIt_0.3.1-beta_aarch64.dmg) · [Helper `.pkg`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.1-beta/JustFixIt-Helper-0.3.1-beta.pkg) | [`justfixit-agent-macos-arm64`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.1-beta/justfixit-agent-macos-arm64) |
-| **Linux (x86_64)** | [`JustFixIt_0.3.1-beta_amd64.deb`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.1-beta/JustFixIt_0.3.1-beta_amd64.deb) · [`.AppImage`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.1-beta/JustFixIt_0.3.1-beta_amd64.AppImage) | [`justfixit-agent-linux-x86_64`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.1-beta/justfixit-agent-linux-x86_64) |
+| **Windows 10/11 (x64)** | [`JustFixIt_0.3.2-beta_x64-setup.exe`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.2-beta/JustFixIt_0.3.2-beta_x64-setup.exe) | [`justfixit-agent-windows-x86_64.exe`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.2-beta/justfixit-agent-windows-x86_64.exe) |
+| **macOS (Apple Silicon)** | [`JustFixIt_0.3.2-beta_aarch64.dmg`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.2-beta/JustFixIt_0.3.2-beta_aarch64.dmg) | [`justfixit-agent-macos-arm64`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.2-beta/justfixit-agent-macos-arm64) |
+| **Linux (x86_64)** | [`JustFixIt_0.3.2-beta_amd64.deb`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.2-beta/JustFixIt_0.3.2-beta_amd64.deb) · [`.AppImage`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.2-beta/JustFixIt_0.3.2-beta_amd64.AppImage) | [`justfixit-agent-linux-x86_64`](https://github.com/JustFixIt-AI/justfixit-agent/releases/download/v0.3.2-beta/justfixit-agent-linux-x86_64) |
+
+**No account needed:** Download, click **Skip for now**, and scan immediately.
+
+**Contribute a fix in 30 seconds:** Paste any PowerShell or Bash script into **[justfixit.ai/convert](https://justfixit.ai/convert)** (100% browser-local, 1-click GitHub PR), bulk-import a folder with `jfx import ./my-scripts/ --out ./jfx-pack`, or pick a [Good First Fix issue](https://github.com/JustFixIt-AI/justfixit-jfx/issues?q=is%3Aopen+label%3Afix-request).
 
 **Verify integrity & GitHub SLSA build provenance:**
 
