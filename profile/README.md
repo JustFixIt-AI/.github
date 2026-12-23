@@ -25,6 +25,8 @@
   <a href="#how-it-works"><strong>How It Works</strong></a> &bull;
   <a href="https://github.com/JustFixIt-AI/justfixit-jfx/issues?q=is%3Aopen+label%3Afix-request"><strong>Good First Fixes</strong></a> &bull;
   <a href="#open-source-repositories"><strong>Repositories</strong></a> &bull;
+  <a href="#volunteer--operator-guides-oss-ecosystem"><strong>Guides</strong></a> &bull;
+  <a href="#licenses-governance--support"><strong>Licenses</strong></a> &bull;
   <a href="https://justfixit.ai/support"><strong>Support (Ad-Free)</strong></a>
 </p>
 
@@ -274,6 +276,21 @@ All four repositories are **canonical public-first Apache-2.0 repositories** wit
 | [`justfixit-cloud-ce`](https://github.com/JustFixIt-AI/justfixit-cloud-ce) | Self-hostable Community Edition `/api/v1/*` server (Docker Compose & BYO-GCP), BYO Ed25519 catalog signer, and JS/TS & Python SDKs | [`v0.3.0-preview`](https://github.com/JustFixIt-AI/justfixit-cloud-ce/releases/tag/v0.3.0-preview) | [![CI](https://img.shields.io/github/actions/workflow/status/JustFixIt-AI/justfixit-cloud-ce/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/JustFixIt-AI/justfixit-cloud-ce/actions/workflows/ci.yml) |
 
 > **Network behavior & privacy:** Telemetry and background auto-fix default to **OFF**. Set **`JUSTFIXIT_LOCAL_ONLY=1`** (or toggle **Local-only mode** in Desktop Settings) to block all outbound requests to maintainer hosts and run purely offline or against self-hosted `justfixit-cloud-ce`.
+
+---
+
+### Volunteer & Operator Guides (OSS Ecosystem)
+
+Every guide below works with **zero official JustFixIt signing keys**. Start at the **[OSS Ecosystem Guides Hub](https://github.com/JustFixIt-AI/justfixit-cloud-ce/blob/main/docs/public/OSS_ECOSYSTEM_GUIDES.md)**:
+
+| Role | Guide | Trust Model | Status |
+| --- | --- | --- | --- |
+| **Mirror Operator** *(OSS-1)* | [Volunteer Signed Read-Only Mirror](https://github.com/JustFixIt-AI/justfixit-cloud-ce/blob/main/docs/public/VOLUNTEER_MIRROR.md) | Zero-trust (~2.4 MB disk, `@justfixit/mirror-node`) | PR open (`cloud-ce#21`) |
+| **Fix Author (BYO-LLM)** *(OSS-2)* | [Draft JFX 1.0 Fixes with Your Own LLM](https://github.com/JustFixIt-AI/justfixit-jfx/blob/main/docs/public/BYO_LLM_FIX_DRAFTING.md) | Zero-trust (`jfx draft` — Ollama, OpenAI, Anthropic, Gemini) | PR open (`jfx#39`) |
+| **Small Business / IT Team** *(OSS-3)* | [Small Business Private Repair Hub](https://github.com/JustFixIt-AI/justfixit-cloud-ce/blob/main/docs/public/SMALL_BUSINESS.md) | Operator-trusted (canary/revoke, `0600` audit exports, MDM scripts) | PR open (`cloud-ce#22`) |
+| **Community Curator** *(OSS-4)* | [Community Catalog Taps](https://github.com/JustFixIt-AI/justfixit-cloud-ce/blob/main/docs/public/COMMUNITY_TAPS.md) | Explicit opt-in (Homebrew-style, never auto-fixed) | Phase 1 PR open (`cloud-ce#23`) |
+| **Transparency Watchdog** *(OSS-5)* | [Independent Transparency Witness](https://github.com/JustFixIt-AI/justfixit-cloud-ce/blob/main/docs/public/TRANSPARENCY_WITNESS.md) | Zero-trust observer (hash-chained log, 12 alert codes) | PR open (`cloud-ce#24`) |
+| **Sandbox Runner Contributor** *(OSS-6)* | [Ephemeral Sandbox PR Test Runners Roadmap](https://github.com/JustFixIt-AI/justfixit-cloud-ce/blob/main/docs/public/SANDBOX_PR_RUNNERS_ROADMAP.md) | Advisory-only RFC ([claim a phase in `cloud-ce#26`](https://github.com/JustFixIt-AI/justfixit-cloud-ce/issues/26)) | Help Wanted (RFC) |
 
 ---
 
