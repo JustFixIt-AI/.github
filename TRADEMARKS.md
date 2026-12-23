@@ -6,7 +6,8 @@ The source code of the open-source components of JustFixIt (see the
 **not** grant any rights to the project's names, logos or other brand assets.
 
 "JustFixIt", "justfixit.AI", the JustFixIt logo and mascot, and the files
-governed by [`logo/ARTWORK-NOTICE.md`](logo/ARTWORK-NOTICE.md) are trademarks
+governed by `logo/ARTWORK-NOTICE.md` (and `ARTWORK-NOTICE.md` files in
+`justfixit-agent` icon/installer directories) are trademarks
 and brand assets of JustFixIt.AI LLC.
 
 ## Brand artwork is not Apache-licensed
