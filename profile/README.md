@@ -153,7 +153,7 @@ Whether you fix one computer a year or a hundred, there is a way in:
 | **Zero Arbitrary Shell** | Fixes use a strict vocabulary of **52 typed JFX 1.0 operations** executed by native code, with system tools only from an allowlist. Never AI-invented shell scripts. |
 | **Cryptographically Signed** | Fail-closed **Ed25519 v1 + Hybrid PQC v2 (`ML-DSA-87 + ECDSA P-384` / `SHA-384`)** verification, RFC 8785 JCS duplicate-key rejection, and signed revocation lists. |
 | **Consent + a Way Back** | Background auto-fix defaults to **OFF**. Mutating repairs require your explicit consent, back up first where your OS supports it (APFS / VSS / LVM / Btrfs), re-check the result, and try to roll back if it fails. Rollback is best-effort and still being proven on every OS. |
-| **Local-First & Ad-Free** | **100% Apache-2.0** runtime with `JUSTFIXIT_LOCAL_ONLY=1` zero-egress mode, no silent telemetry, and zero third-party display ads across `justfixit.ai`. |
+| **Local-First & Ad-Free** | **100% Apache-2.0** runtime with `JUSTFIXIT_LOCAL_ONLY=1` zero-egress mode, no silent telemetry, and zero ads in the open-source app (website AdSense removal pending deployment). |
 
 ---
 
@@ -176,7 +176,7 @@ Built exclusively on ephemeral **GitHub-hosted runners** (`windows-latest`, `mac
 **Verify integrity & GitHub SLSA build provenance:**
 
 ```bash
-sha256sum -c SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt --ignore-missing
 gh attestation verify <downloaded-file> --repo JustFixIt-AI/justfixit-agent
 ```
 
